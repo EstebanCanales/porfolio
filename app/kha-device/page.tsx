@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/navbar";
@@ -72,52 +73,64 @@ export default function KhaDevicePage() {
           <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
         </a>
 
-        {/* Gallery */}
+        {/* Gallery — mismo orden que la página del Koenigsegg */}
         <div className="mb-14 space-y-4">
-          {/* Banner del sistema solar — grande, lo primero que se ve */}
-          <div className="overflow-hidden rounded-lg border border-black/10">
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster="/kha-device/kha-device-sistema-solar.jpg"
-              aria-label="KHA-DEVICE 01 solar system banner"
-              className="block w-full h-auto"
-              style={{ aspectRatio: "5/6", background: "#070b17" }}
-            >
-              <source src="/kha-device/kha-device-sistema-solar.mp4" type="video/mp4" />
-            </video>
+          {/* Banner principal — las dos pantallas con KHA-DEVICE 01 */}
+          <div className="-mx-6 md:-mx-10 lg:-mx-30 overflow-hidden">
+            <Image
+              src="/kha-device/kha-device-banner-capturas.jpg"
+              alt="KHA-DEVICE 01 banner with the landing and the analysis app"
+              width={3840}
+              height={2160}
+              sizes="100vw"
+              className="w-full h-auto"
+              priority
+            />
           </div>
 
-          {/* Banner ancho animado — título ASCII sobre la Luna */}
-          <div className="overflow-hidden rounded-lg border border-black/10">
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster="/kha-device/kha-device-banner.jpg"
-              aria-label="KHA-DEVICE 01 banner: the title in ASCII over the Moon and Saturn V"
-              className="block w-full h-auto"
-              style={{ aspectRatio: "16/9", background: "#070b17" }}
-            >
-              <source src="/kha-device/kha-device-banner.mp4" type="video/mp4" />
-            </video>
+          {/* Análisis + resumen */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[
+              ["/kha-device/kha-device-analysis.jpg", "KHA-DEVICE 01 analysis software"],
+              ["/kha-device/kha-device-summary.jpg", "KHA-DEVICE 01 two readings, one summary"],
+            ].map(([src, alt]) => (
+              <div key={src} className="overflow-hidden rounded-lg border border-black/10">
+                <Image src={src} alt={alt} width={1372} height={868} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-auto" />
+              </div>
+            ))}
           </div>
 
-          {/* Video */}
+          {/* Video de presentación */}
           <div className="relative overflow-hidden rounded-lg border border-black/10" style={{ aspectRatio: "16/9", background: "#070b17" }}>
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster="/kha-device/kha-device-hero.jpg"
-              className="absolute inset-0 w-full h-full object-cover"
-            >
+            <video autoPlay muted loop playsInline poster="/kha-device/kha-device-hero.jpg" className="absolute inset-0 w-full h-full object-cover">
               <source src="/kha-device/kha-device-video.mp4" type="video/mp4" />
             </video>
+          </div>
+
+          {/* Banner del título en ASCII sobre la Luna */}
+          <div className="overflow-hidden rounded-lg border border-black/10">
+            <Image src="/kha-device/kha-device-banner-titulo.jpg" alt="KHA-DEVICE 01 title in ASCII over the Moon and Saturn V" width={3840} height={2160} sizes="100vw" className="w-full h-auto" />
+          </div>
+
+          {/* Poster + sistema solar */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+            <div className="overflow-hidden rounded-lg border border-black/10">
+              <Image src="/kha-device/kha-device-poster.jpg" alt="KHA-DEVICE 01 poster" width={3352} height={5079} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-auto" />
+            </div>
+            <div className="overflow-hidden rounded-lg border border-black/10">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                poster="/kha-device/kha-device-sistema-solar.jpg"
+                aria-label="KHA-DEVICE 01 solar system banner"
+                className="block w-full h-auto"
+                style={{ aspectRatio: "5/6", background: "#070b17" }}
+              >
+                <source src="/kha-device/kha-device-sistema-solar.mp4" type="video/mp4" />
+              </video>
+            </div>
           </div>
         </div>
 
