@@ -1,3 +1,4 @@
+import Image from "next/image";
 import TransitionLink from "@/components/transition-link";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -92,32 +93,29 @@ export default function KhaDevicePanel() {
         </p>
       </div>
 
-      {/* 3. Banner del sistema solar y banner ancho — completos, sin recorte */}
+      {/* 3. Banners — completos, sin recorte */}
       <div className="flex flex-col gap-px" style={{ borderBottom: `1px solid ${accent}40` }}>
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/kha-device/kha-device-sistema-solar.jpg"
-          aria-label="KHA-DEVICE 01 solar system banner"
-          className="block w-full h-auto"
-          style={{ aspectRatio: "5/6", background: "#070b17" }}
-        >
-          <source src="/kha-device/kha-device-sistema-solar.mp4" type="video/mp4" />
-        </video>
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/kha-device/kha-device-banner.jpg"
-          aria-label="KHA-DEVICE 01 banner: the title in ASCII over the Moon and Saturn V"
-          className="block w-full h-auto"
-          style={{ aspectRatio: "16/9", background: "#070b17" }}
-        >
-          <source src="/kha-device/kha-device-banner.mp4" type="video/mp4" />
-        </video>
+        <Image src="/kha-device/kha-device-banner-capturas.jpg" alt="KHA-DEVICE 01 banner with the landing and the analysis app" width={3840} height={2160} sizes="100%" className="w-full h-auto" />
+        <div className="flex">
+          <Image src="/kha-device/kha-device-analysis.jpg" alt="KHA-DEVICE 01 analysis software" width={1372} height={868} sizes="50%" className="w-1/2 h-auto" />
+          <Image src="/kha-device/kha-device-summary.jpg" alt="KHA-DEVICE 01 two readings, one summary" width={1372} height={868} sizes="50%" className="w-1/2 h-auto" />
+        </div>
+        <Image src="/kha-device/kha-device-banner-titulo.jpg" alt="KHA-DEVICE 01 title in ASCII over the Moon and Saturn V" width={3840} height={2160} sizes="100%" className="w-full h-auto" />
+        <div className="flex items-start">
+          <Image src="/kha-device/kha-device-poster.jpg" alt="KHA-DEVICE 01 poster" width={3352} height={5079} sizes="50%" className="w-1/2 h-auto" />
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster="/kha-device/kha-device-sistema-solar.jpg"
+            aria-label="KHA-DEVICE 01 solar system banner"
+            className="block w-1/2 h-auto"
+            style={{ aspectRatio: "5/6", background: "#070b17" }}
+          >
+            <source src="/kha-device/kha-device-sistema-solar.mp4" type="video/mp4" />
+          </video>
+        </div>
       </div>
 
       {/* 4. Features / Stack */}
