@@ -1,4 +1,3 @@
-import Image from "next/image";
 import TransitionLink from "@/components/transition-link";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -107,14 +106,18 @@ export default function KhaDevicePanel() {
         >
           <source src="/kha-device/kha-device-sistema-solar.mp4" type="video/mp4" />
         </video>
-        <Image
-          src="/kha-device/kha-device-banner.jpg"
-          alt="KHA-DEVICE 01 banner with the ASCII Moon and Saturn V"
-          width={3840}
-          height={2160}
-          sizes="100%"
-          className="w-full h-auto"
-        />
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/kha-device/kha-device-banner.jpg"
+          aria-label="KHA-DEVICE 01 banner: the title in ASCII over the Moon and Saturn V"
+          className="block w-full h-auto"
+          style={{ aspectRatio: "16/9", background: "#070b17" }}
+        >
+          <source src="/kha-device/kha-device-banner.mp4" type="video/mp4" />
+        </video>
       </div>
 
       {/* 4. Features / Stack */}

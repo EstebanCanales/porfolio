@@ -4,6 +4,7 @@ export interface Project {
   name: string;
   link: string;
   cover: string; // imagen para la card thumbnail en /work
+  preview?: string; // video corto y liviano que se reproduce al pasar el mouse
   accent: string;
 }
 
@@ -14,6 +15,7 @@ export const projects: Project[] = [
     name: "QXENITH",
     link: "https://qxenith.vercel.app",
     cover: "/qxenith/qxenith-home.png",
+    preview: "/qxenith/qxenith-preview.mp4",
     accent: "#06D6A0",
   },
   {
@@ -22,6 +24,7 @@ export const projects: Project[] = [
     name: "KOENIGSEGG CC850",
     link: "https://koenigsegg-cc-850.vercel.app",
     cover: "/koenigsegg/koenigsegg-hero.png",
+    preview: "/koenigsegg/koenigsegg-preview.mp4",
     accent: "#B8C6E3",
   },
   {
@@ -30,6 +33,7 @@ export const projects: Project[] = [
     name: "KHA-DEVICE 01",
     link: "https://kha-device.up.railway.app",
     cover: "/kha-device/kha-device-hero.jpg",
+    preview: "/kha-device/kha-device-preview.mp4",
     accent: "#D8B46A",
   },
 ];
