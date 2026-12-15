@@ -120,6 +120,18 @@ export default function KhaDevicePage() {
               className="w-full h-auto"
             />
           </div>
+
+          {/* Banner del sistema solar */}
+          <div className="overflow-hidden rounded-lg border border-black/10">
+            <Image
+              src="/kha-device/kha-device-sistema-solar.jpg"
+              alt="KHA-DEVICE 01 solar system banner"
+              width={3600}
+              height={3600}
+              sizes="100vw"
+              className="w-full h-auto"
+            />
+          </div>
         </div>
 
         {/* What was built */}

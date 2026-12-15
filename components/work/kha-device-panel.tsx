@@ -124,6 +124,14 @@ export default function KhaDevicePanel() {
           sizes="100%"
           className="w-full h-auto"
         />
+        <Image
+          src="/kha-device/kha-device-sistema-solar.jpg"
+          alt="KHA-DEVICE 01 solar system banner"
+          width={3600}
+          height={3600}
+          sizes="100%"
+          className="w-full h-auto"
+        />
       </div>
 
       {/* 4. Features / Stack */}
