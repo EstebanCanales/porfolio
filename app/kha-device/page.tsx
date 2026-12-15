@@ -123,14 +123,18 @@ export default function KhaDevicePage() {
 
           {/* Banner del sistema solar */}
           <div className="overflow-hidden rounded-lg border border-black/10">
-            <Image
-              src="/kha-device/kha-device-sistema-solar.jpg"
-              alt="KHA-DEVICE 01 solar system banner"
-              width={3600}
-              height={3600}
-              sizes="100vw"
-              className="w-full h-auto"
-            />
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster="/kha-device/kha-device-sistema-solar.jpg"
+              aria-label="KHA-DEVICE 01 solar system banner"
+              className="block w-full h-auto"
+              style={{ aspectRatio: "5/6", background: "#070b17" }}
+            >
+              <source src="/kha-device/kha-device-sistema-solar.mp4" type="video/mp4" />
+            </video>
           </div>
         </div>
 
