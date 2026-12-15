@@ -8,10 +8,12 @@ import { projects } from "@/lib/projects";
 import type { Project } from "@/lib/projects";
 import QxenithPanel from "@/components/work/qxenith-panel";
 import KoenigseggPanel from "@/components/work/koenigsegg-panel";
+import KhaDevicePanel from "@/components/work/kha-device-panel";
 
 const PANELS: Record<number, React.ComponentType> = {
   1: QxenithPanel,
   2: KoenigseggPanel,
+  3: KhaDevicePanel,
 };
 
 const GridBackground = dynamic(() => import("@/components/grid-background"), {

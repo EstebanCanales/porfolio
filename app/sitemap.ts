@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const projectUrls = [
     { url: `${baseUrl}/qxenith` },
     { url: `${baseUrl}/koenigsegg-cc850` },
+    { url: `${baseUrl}/kha-device` },
   ].map((p) => ({
     ...p,
     lastModified: new Date(),

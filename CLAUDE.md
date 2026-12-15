@@ -33,6 +33,7 @@ All project data lives in `lib/projects.ts` — the `Project` interface and `pro
 - `app/page.tsx` — Home: renders `ProjectCard` list, `FilmFlash` hover effect, and `GridBackground` (Three.js, loaded dynamically with SSR disabled).
 - `app/qxenith/page.tsx` — Project detail for QXENITH (hardcoded, not a dynamic route).
 - `app/koenigsegg-cc850/page.tsx` — Project detail for Koenigsegg CC850 (hardcoded).
+- `app/kha-device/page.tsx` — Project detail for KHA-DEVICE 01 (hardcoded; text shared with its panel in `lib/kha-device.ts`).
 
 Project detail pages are **not** using `[slug]` dynamic routing — each project has its own file under `app/`.
 
