@@ -5,7 +5,9 @@ import {
   khaAccent as accent,
   khaAccentText as accentText,
   khaDescription,
+  khaDescriptionMore,
   khaFeatures as features,
+  khaLearned as learned,
   khaTech as tech,
   khaTechSlug as TECH_SLUG,
 } from "@/lib/kha-device";
@@ -86,44 +88,13 @@ export default function KhaDevicePanel() {
         <p className="text-sm leading-relaxed" style={{ color: "rgba(30,16,48,0.7)" }}>
           {khaDescription}
         </p>
+        <p className="text-sm leading-relaxed mt-3" style={{ color: "rgba(30,16,48,0.7)" }}>
+          {khaDescriptionMore}
+        </p>
       </div>
 
-      {/* 3. Banner + poster — completos, sin recorte */}
+      {/* 3. Banner del sistema solar y banner ancho — completos, sin recorte */}
       <div className="flex flex-col gap-px" style={{ borderBottom: `1px solid ${accent}40` }}>
-        <Image
-          src="/kha-device/kha-device-banner.jpg"
-          alt="KHA-DEVICE 01 banner"
-          width={3840}
-          height={2160}
-          sizes="100%"
-          className="w-full h-auto"
-        />
-        <div className="flex">
-          <Image
-            src="/kha-device/kha-device-analysis.jpg"
-            alt="KHA-DEVICE 01 analysis software"
-            width={1372}
-            height={868}
-            sizes="50%"
-            className="w-1/2 h-auto"
-          />
-          <Image
-            src="/kha-device/kha-device-summary.jpg"
-            alt="KHA-DEVICE 01 two readings, one summary"
-            width={1372}
-            height={868}
-            sizes="50%"
-            className="w-1/2 h-auto"
-          />
-        </div>
-        <Image
-          src="/kha-device/kha-device-poster.jpg"
-          alt="KHA-DEVICE 01 poster"
-          width={3352}
-          height={5079}
-          sizes="100%"
-          className="w-full h-auto"
-        />
         <video
           autoPlay
           muted
@@ -136,6 +107,14 @@ export default function KhaDevicePanel() {
         >
           <source src="/kha-device/kha-device-sistema-solar.mp4" type="video/mp4" />
         </video>
+        <Image
+          src="/kha-device/kha-device-banner.jpg"
+          alt="KHA-DEVICE 01 banner with the ASCII Moon and Saturn V"
+          width={3840}
+          height={2160}
+          sizes="100%"
+          className="w-full h-auto"
+        />
       </div>
 
       {/* 4. Features / Stack */}
@@ -151,6 +130,29 @@ export default function KhaDevicePanel() {
                 {f}
               </li>
             ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="text-[10px] font-mono uppercase tracking-widest mb-3" style={{ color: "rgba(30,16,48,0.45)" }}>
+            What I learned
+          </p>
+          <ul className="space-y-3">
+            {learned.map((l) => {
+              const dash = l.indexOf(" — ");
+              const title = dash !== -1 ? l.slice(0, dash) : l;
+              const body = dash !== -1 ? l.slice(dash + 3) : "";
+              return (
+                <li key={title}>
+                  <span className="font-mono text-[10px] block mb-0.5" style={{ color: accentText }}>
+                    {title}
+                  </span>
+                  {body && (
+                    <span className="text-xs leading-relaxed" style={{ color: "rgba(30,16,48,0.75)" }}>{body}</span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
 

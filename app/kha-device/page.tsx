@@ -7,7 +7,9 @@ import {
   khaAccent as accent,
   khaAccentText as accentText,
   khaDescription,
+  khaDescriptionMore,
   khaFeatures as features,
+  khaLearned as learned,
   khaTech as tech,
   khaTechSlug as TECH_SLUG,
 } from "@/lib/kha-device";
@@ -53,8 +55,11 @@ export default function KhaDevicePage() {
 
         <div className="w-full h-px mb-10" style={{ backgroundColor: `${accent}30` }} />
 
-        <p className="text-sm leading-relaxed max-w-2xl mb-8" style={{ color: "rgba(30,16,48,0.7)" }}>
+        <p className="text-sm leading-relaxed max-w-2xl mb-4" style={{ color: "rgba(30,16,48,0.7)" }}>
           {khaDescription}
+        </p>
+        <p className="text-sm leading-relaxed max-w-2xl mb-8" style={{ color: "rgba(30,16,48,0.7)" }}>
+          {khaDescriptionMore}
         </p>
 
         <a
@@ -70,29 +75,32 @@ export default function KhaDevicePage() {
 
         {/* Gallery */}
         <div className="mb-14 space-y-4">
+          {/* Banner del sistema solar — grande, lo primero que se ve */}
+          <div className="overflow-hidden rounded-lg border border-black/10">
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster="/kha-device/kha-device-sistema-solar.jpg"
+              aria-label="KHA-DEVICE 01 solar system banner"
+              className="block w-full h-auto"
+              style={{ aspectRatio: "5/6", background: "#070b17" }}
+            >
+              <source src="/kha-device/kha-device-sistema-solar.mp4" type="video/mp4" />
+            </video>
+          </div>
+
           {/* Banner — completo, sin recorte */}
           <div className="overflow-hidden rounded-lg border border-black/10">
             <Image
               src="/kha-device/kha-device-banner.jpg"
-              alt="KHA-DEVICE 01 banner"
+              alt="KHA-DEVICE 01 banner with the ASCII Moon and Saturn V"
               width={3840}
               height={2160}
               sizes="100vw"
               className="w-full h-auto"
-              priority
             />
-          </div>
-
-          {/* Analysis + Summary */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {[
-              ["/kha-device/kha-device-analysis.jpg", "KHA-DEVICE 01 analysis software"],
-              ["/kha-device/kha-device-summary.jpg", "KHA-DEVICE 01 two readings, one summary"],
-            ].map(([src, alt]) => (
-              <div key={src} className="overflow-hidden rounded-lg border border-black/10">
-                <Image src={src} alt={alt} width={1372} height={868} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-auto" />
-              </div>
-            ))}
           </div>
 
           {/* Video */}
@@ -108,49 +116,46 @@ export default function KhaDevicePage() {
               <source src="/kha-device/kha-device-video.mp4" type="video/mp4" />
             </video>
           </div>
-
-          {/* Poster — altura completa, sin recorte */}
-          <div className="overflow-hidden rounded-lg border border-black/10">
-            <Image
-              src="/kha-device/kha-device-poster.jpg"
-              alt="KHA-DEVICE 01 poster"
-              width={3352}
-              height={5079}
-              sizes="100vw"
-              className="w-full h-auto"
-            />
-          </div>
-
-          {/* Banner del sistema solar */}
-          <div className="overflow-hidden rounded-lg border border-black/10">
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster="/kha-device/kha-device-sistema-solar.jpg"
-              aria-label="KHA-DEVICE 01 solar system banner"
-              className="block w-full h-auto"
-              style={{ aspectRatio: "5/6", background: "#070b17" }}
-            >
-              <source src="/kha-device/kha-device-sistema-solar.mp4" type="video/mp4" />
-            </video>
-          </div>
         </div>
 
-        {/* What was built */}
-        <div className="max-w-4xl">
-          <p className="text-[10px] font-mono uppercase tracking-widest mb-5" style={{ color: "rgba(30,16,48,0.55)" }}>
-            What was built
-          </p>
-          <ul className="space-y-3.5">
-            {features.map((f) => (
-              <li key={f} className="flex gap-3 text-sm leading-relaxed" style={{ color: "rgba(30,16,48,0.85)" }}>
-                <span className="shrink-0 w-1 h-1 rounded-full mt-[7px]" style={{ backgroundColor: accentText }} />
-                {f}
-              </li>
-            ))}
-          </ul>
+        {/* Technical grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-12 max-w-4xl">
+          <div>
+            <p className="text-[10px] font-mono uppercase tracking-widest mb-5" style={{ color: "rgba(30,16,48,0.55)" }}>
+              What was built
+            </p>
+            <ul className="space-y-3.5">
+              {features.map((f) => (
+                <li key={f} className="flex gap-3 text-sm leading-relaxed" style={{ color: "rgba(30,16,48,0.85)" }}>
+                  <span className="shrink-0 w-1 h-1 rounded-full mt-[7px]" style={{ backgroundColor: accentText }} />
+                  {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-[10px] font-mono uppercase tracking-widest mb-5" style={{ color: "rgba(30,16,48,0.55)" }}>
+              What I learned
+            </p>
+            <ul className="space-y-5">
+              {learned.map((l) => {
+                const dash = l.indexOf(" — ");
+                const title = dash !== -1 ? l.slice(0, dash) : l;
+                const body = dash !== -1 ? l.slice(dash + 3) : "";
+                return (
+                  <li key={title}>
+                    <span className="font-mono text-[11px] block mb-1" style={{ color: accentText }}>
+                      {title}
+                    </span>
+                    {body && (
+                      <span className="text-sm leading-relaxed" style={{ color: "rgba(30,16,48,0.75)" }}>{body}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
 
         {/* Stack */}
