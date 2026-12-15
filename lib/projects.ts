@@ -24,4 +24,12 @@ export const projects: Project[] = [
     cover: "/koenigsegg/koenigsegg-hero.png",
     accent: "#B8C6E3",
   },
+  {
+    id: 3,
+    slug: "kha-device",
+    name: "KHA-DEVICE 01",
+    link: "https://kha-device.up.railway.app",
+    cover: "/kha-device/kha-device-hero.jpg",
+    accent: "#D8B46A",
+  },
 ];
