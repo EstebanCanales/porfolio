@@ -23,17 +23,16 @@ export default function KhaDevicePanel() {
         backdropFilter: "blur(10px)",
       }}
     >
-      {/* 1. Hero — video con info superpuesta */}
+      {/* 1. Hero — banner de KHA-DEVICE sobre la Luna, con info superpuesta */}
       <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/9", background: "#070b17" }}>
-        <video
-          autoPlay
-          muted
-          playsInline
-          poster="/kha-device/kha-device-hero.jpg"
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source src="/kha-device/kha-device-video.mp4" type="video/mp4" />
-        </video>
+        <Image
+          src="/kha-device/kha-device-banner-titulo.jpg"
+          alt="KHA-DEVICE 01 title in ASCII over the Moon and Saturn V"
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover"
+          priority
+        />
 
         <div
           className="absolute inset-0"
@@ -51,15 +50,7 @@ export default function KhaDevicePanel() {
           <p className="text-[10px] font-mono uppercase tracking-widest mb-1" style={{ color: "rgba(255,255,255,0.6)" }}>
             Design Engineer & Frontend Developer
           </p>
-          <div className="flex items-end justify-between gap-3">
-            <div>
-              <h2 className="text-2xl font-mono font-light tracking-tight mb-0.5" style={{ color: "#fff" }}>
-                KHA-DEVICE <span style={{ color: accent }}>01</span>
-              </h2>
-              <p className="text-xs font-mono" style={{ color: "rgba(255,255,255,0.5)" }}>
-                Wearable Telemetry Landing
-              </p>
-            </div>
+          <div className="flex items-end justify-end gap-3">
             <div className="flex items-center gap-2 shrink-0">
               <TransitionLink
                 href="/kha-device"
@@ -93,29 +84,24 @@ export default function KhaDevicePanel() {
         </p>
       </div>
 
-      {/* 3. Banners — completos, sin recorte */}
+      {/* 3. Banners — uno debajo de otro, mismo ancho */}
       <div className="flex flex-col gap-px" style={{ borderBottom: `1px solid ${accent}40` }}>
-        <Image src="/kha-device/kha-device-banner-capturas.jpg" alt="KHA-DEVICE 01 banner with the landing and the analysis app" width={3840} height={2160} sizes="100%" className="w-full h-auto" />
-        <div className="flex">
-          <Image src="/kha-device/kha-device-analysis.jpg" alt="KHA-DEVICE 01 analysis software" width={1372} height={868} sizes="50%" className="w-1/2 h-auto" />
-          <Image src="/kha-device/kha-device-summary.jpg" alt="KHA-DEVICE 01 two readings, one summary" width={1372} height={868} sizes="50%" className="w-1/2 h-auto" />
-        </div>
-        <Image src="/kha-device/kha-device-banner-titulo.jpg" alt="KHA-DEVICE 01 title in ASCII over the Moon and Saturn V" width={3840} height={2160} sizes="100%" className="w-full h-auto" />
-        <div className="flex items-start">
-          <Image src="/kha-device/kha-device-poster.jpg" alt="KHA-DEVICE 01 poster" width={3352} height={5079} sizes="50%" className="w-1/2 h-auto" />
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            poster="/kha-device/kha-device-sistema-solar.jpg"
-            aria-label="KHA-DEVICE 01 solar system banner"
-            className="block w-1/2 h-auto"
-            style={{ aspectRatio: "5/6", background: "#070b17" }}
-          >
-            <source src="/kha-device/kha-device-sistema-solar.mp4" type="video/mp4" />
-          </video>
-        </div>
+        <Image src="/kha-device/kha-device-banner-capturas.jpg" alt="KHA-DEVICE 01 banner with the landing and the analysis app" width={3840} height={2160} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-auto" />
+        <Image src="/kha-device/kha-device-analysis.jpg" alt="KHA-DEVICE 01 analysis software" width={1372} height={868} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-auto" />
+        <Image src="/kha-device/kha-device-summary.jpg" alt="KHA-DEVICE 01 two readings, one summary" width={1372} height={868} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-auto" />
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/kha-device/kha-device-sistema-solar.jpg"
+          aria-label="KHA-DEVICE 01 solar system banner"
+          className="block w-full h-auto"
+          style={{ aspectRatio: "5/6", background: "#070b17" }}
+        >
+          <source src="/kha-device/kha-device-sistema-solar.mp4" type="video/mp4" />
+        </video>
+        <Image src="/kha-device/kha-device-poster.jpg" alt="KHA-DEVICE 01 poster" width={3352} height={5079} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-auto" />
       </div>
 
       {/* 4. Features / Stack */}
