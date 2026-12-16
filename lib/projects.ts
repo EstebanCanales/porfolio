@@ -6,6 +6,8 @@ export interface Project {
   cover: string; // imagen para la card thumbnail en /work
   preview?: string; // video corto y liviano que se reproduce al pasar el mouse
   accent: string;
+  ascii: "rain" | "speed" | "stars"; // dibujo ASCII del fondo cuando el proyecto está abierto
+  asciiColor: string; // color de esos caracteres (más oscuro que el accent para que se lea sobre el fondo claro)
 }
 
 export const projects: Project[] = [
@@ -17,6 +19,8 @@ export const projects: Project[] = [
     cover: "/qxenith/qxenith-home.png",
     preview: "/qxenith/qxenith-preview.mp4",
     accent: "#06D6A0",
+    ascii: "rain",
+    asciiColor: "#059669",
   },
   {
     id: 2,
@@ -26,6 +30,8 @@ export const projects: Project[] = [
     cover: "/koenigsegg/koenigsegg-hero.png",
     preview: "/koenigsegg/koenigsegg-preview.mp4",
     accent: "#B8C6E3",
+    ascii: "speed",
+    asciiColor: "#46598a",
   },
   {
     id: 3,
@@ -34,5 +40,7 @@ export const projects: Project[] = [
     link: "https://kha-device.up.railway.app",
     cover: "/kha-device/kha-device-banner-titulo.jpg",
     accent: "#D8B46A",
+    ascii: "stars",
+    asciiColor: "#a8812f",
   },
 ];
