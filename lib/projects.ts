@@ -32,8 +32,7 @@ export const projects: Project[] = [
     slug: "kha-device",
     name: "KHA-DEVICE 01",
     link: "https://kha-device.up.railway.app",
-    cover: "/kha-device/kha-device-hero.jpg",
-    preview: "/kha-device/kha-device-preview.mp4",
+    cover: "/kha-device/kha-device-banner-titulo.jpg",
     accent: "#D8B46A",
   },
 ];
