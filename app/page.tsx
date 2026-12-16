@@ -65,12 +65,11 @@ function ProjectThumb({
     videoRef.current?.pause();
     setPlaying(false);
   };
-  const num = String(project.id).padStart(2, "0");
   return (
     <button
       className="group text-left rounded-lg overflow-hidden w-full shrink-0 transition-colors duration-300"
       style={{
-        border: isActive ? "1px solid rgba(109,40,217,0.5)" : "1px solid rgba(109,40,217,0.14)",
+        border: isActive ? `1px solid ${project.asciiColor}` : "1px solid rgba(109,40,217,0.14)",
         background: isActive ? "rgba(245,240,255,0.95)" : "rgba(250,247,255,0.9)",
         backdropFilter: "blur(10px)",
       }}
@@ -86,19 +85,11 @@ function ProjectThumb({
       onBlur={stop}
       onClick={onClick}
     >
-      <div className="flex items-baseline gap-2 px-2.5 pt-2 pb-1.5">
-        <span
-          className="font-mono font-light leading-none tracking-tighter transition-colors duration-300"
-          style={{ fontSize: 34, color: isActive ? "#6d28d9" : "rgba(109,40,217,0.35)" }}
-        >
-          {num}
-        </span>
-        <span className="flex items-center gap-1.5 min-w-0 text-[11px] font-mono font-semibold tracking-wide" style={{ color: "#1e1030" }}>
-          <span className="inline-block w-1.5 h-1.5 rounded-full shrink-0" style={{ background: project.accent }} />
-          <span className="truncate">{project.name}</span>
-        </span>
+      <div className="flex items-center gap-1.5 min-w-0 px-2.5 py-2 text-[11px] font-mono font-semibold tracking-wide" style={{ color: "#1e1030" }}>
+        <span className="inline-block w-1.5 h-1.5 rounded-full shrink-0" style={{ background: project.accent }} />
+        <span className="truncate">{project.name}</span>
       </div>
-      <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/10", borderTop: "1px solid rgba(109,40,217,0.12)" }}>
+      <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/10" }}>
         <Image src={project.cover} alt={project.name} fill sizes="220px" className="object-cover" />
         {project.preview && (
           <video
@@ -113,10 +104,6 @@ function ProjectThumb({
             style={{ opacity: playing ? 1 : 0 }}
           />
         )}
-        <span
-          className="absolute left-0 top-0 bottom-0 w-[3px] transition-opacity duration-300"
-          style={{ background: "#6d28d9", opacity: isActive ? 1 : 0 }}
-        />
       </div>
     </button>
   );
@@ -201,10 +188,18 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="h-screen bg-[#faf7ff] flex relative overflow-hidden max-w-[100vw]">
+    <div
+      className="h-screen flex relative overflow-hidden max-w-[100vw] transition-colors duration-700"
+      style={{ backgroundColor: active ? `color-mix(in srgb, ${active.accent} 9%, #faf7ff)` : "#faf7ff" }}
+    >
       {/* Background */}
       <div className="absolute inset-0 z-0">
-        <AsciiBackground color="#6d28d9" cell={12} rippleTriggerRef={rippleTriggerRef} />
+        <AsciiBackground
+          color={active ? active.asciiColor : "#6d28d9"}
+          variant={active ? active.ascii : "topo"}
+          cell={12}
+          rippleTriggerRef={rippleTriggerRef}
+        />
       </div>
 
       {/* Left panel — 25% */}
