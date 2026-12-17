@@ -60,19 +60,19 @@ export default function QxenithPanel() {
         backdropFilter: "blur(10px)",
       }}
     >
-      {/* 1. Hero section — imagen con info superpuesta */}
+      {/* 1. Hero — banner del título de Qxenith, con info superpuesta */}
       <div
         className="relative w-full overflow-hidden"
         style={{ aspectRatio: "16/9" }}
       >
-        <video
-          muted
-          playsInline
-          autoPlay
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source src="/qxenith/qxenith-video.mp4" type="video/mp4" />
-        </video>
+        <Image
+          src="/qxenith/qxenith-banner-titulo.jpg"
+          alt="QXENITH title over the grid and color ribbons of the site"
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover"
+          priority
+        />
 
         {/* Gradiente para legibilidad */}
         <div
@@ -92,20 +92,7 @@ export default function QxenithPanel() {
             Creative Technologist
           </p>
           <div className="flex items-end justify-between gap-3">
-            <div>
-              <h2
-                className="text-2xl font-mono font-light tracking-tight mb-0.5"
-                style={{ color: "#fff" }}
-              >
-                QXENITH
-              </h2>
-              <p
-                className="text-xs font-mono"
-                style={{ color: "rgba(255,255,255,0.5)" }}
-              >
-                Digital Studio Website
-              </p>
-            </div>
+            <div />
             <div className="flex items-center gap-2 shrink-0">
               <TransitionLink
                 href="/qxenith"
@@ -152,6 +139,14 @@ export default function QxenithPanel() {
         className="flex flex-col gap-px"
         style={{ borderBottom: `1px solid ${accent}25` }}
       >
+        <Image
+          src="/qxenith/qxenith-banner-capturas.jpg"
+          alt="QXENITH banner with the home and projects pages"
+          width={3840}
+          height={2160}
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="w-full h-auto"
+        />
         <Image
           src="/qxenith/qxenith-01.jpg"
           alt="QXENITH demo 1"

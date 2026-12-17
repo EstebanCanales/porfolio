@@ -119,6 +119,14 @@ export default function QxenithPage() {
 
         {/* Screenshots */}
         <div className="flex flex-col gap-4 mb-14">
+          {[
+            { src: "/qxenith/qxenith-banner-titulo.jpg", alt: "QXENITH title over the grid and color ribbons of the site" },
+            { src: "/qxenith/qxenith-banner-capturas.jpg", alt: "QXENITH banner with the home and projects pages" },
+          ].map((b, i) => (
+            <div key={b.src} className="w-full overflow-hidden rounded-lg" style={{ border: `1px solid ${accent}30` }}>
+              <Image src={b.src} alt={b.alt} width={3840} height={2160} sizes="(max-width: 1024px) 100vw, 90vw" className="w-full h-auto" priority={i === 0} />
+            </div>
+          ))}
           {["/qxenith/qxenith-01.jpg", "/qxenith/qxenith-02.jpg"].map((src, i) => (
             <div
               key={src}
