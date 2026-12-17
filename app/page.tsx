@@ -96,7 +96,7 @@ function ProjectThumb({
         <span className="inline-block w-1.5 h-1.5 rounded-full shrink-0" style={{ background: project.accent }} />
         <span className="truncate">{project.name}</span>
       </div>
-      <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/10" }}>
+      <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/9" }}>
         <Image src={project.cover} alt={project.name} fill sizes="220px" className="object-cover" />
         {project.preview && (
           <video

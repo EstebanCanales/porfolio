@@ -79,7 +79,7 @@ export default function QxenithPanel() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, transparent 30%, rgba(0,0,0,0.70) 100%)",
+              "linear-gradient(to bottom, transparent 0%, transparent 72%, rgba(0,0,0,0.55) 100%)",
           }}
         />
 
