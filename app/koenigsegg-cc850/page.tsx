@@ -111,17 +111,15 @@ export default function KoenigseggPage() {
         {/* Gallery */}
         <div className="mb-14 space-y-4">
 
-          {/* Hero image — full bleed */}
-          <div className="-mx-6 md:-mx-10 lg:-mx-30 relative overflow-hidden h-[420px] md:h-[1000px]">
-            <Image
-              src="/koenigsegg/koenigsegg-hero.png"
-              alt="Koenigsegg hero"
-              fill
-              sizes=""
-              className="object-cover"
-              priority
-            />
-          </div>
+          {/* Banners del Taller: título y capturas */}
+          {[
+            { src: "/koenigsegg/koenigsegg-banner-titulo.jpg", alt: "KOENIGSEGG CC850 title over the car in a white studio" },
+            { src: "/koenigsegg/koenigsegg-banner-capturas.jpg", alt: "KOENIGSEGG CC850 banner with the hero and specs sections" },
+          ].map((b, i) => (
+            <div key={b.src} className="overflow-hidden rounded-lg border border-black/10">
+              <Image src={b.src} alt={b.alt} width={3840} height={2160} sizes="(max-width: 1024px) 100vw, 90vw" className="w-full h-auto" priority={i === 0} />
+            </div>
+          ))}
 
           {/* Chamber + Engineering */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

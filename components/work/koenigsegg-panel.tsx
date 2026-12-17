@@ -49,16 +49,16 @@ export default function KoenigseggPanel() {
         backdropFilter: "blur(10px)",
       }}
     >
-      {/* 1. Hero section — video con info superpuesta */}
+      {/* 1. Hero — banner del título del CC850, con info superpuesta */}
       <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/9" }}>
-        <video
-          autoPlay
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source src="/koenigsegg/Hero-video.mp4" type="video/mp4" />
-        </video>
+        <Image
+          src="/koenigsegg/koenigsegg-banner-titulo.jpg"
+          alt="KOENIGSEGG CC850 title over the car in a white studio"
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover"
+          priority
+        />
 
         {/* Gradiente para legibilidad del texto */}
         <div
@@ -80,14 +80,7 @@ export default function KoenigseggPanel() {
             Design Engineer & Frontend Developer
           </p>
           <div className="flex items-end justify-between gap-3">
-            <div>
-              <h2 className="text-2xl font-mono font-light tracking-tight mb-0.5" style={{ color: "#fff" }}>
-                KOENIGSEGG CC850
-              </h2>
-              <p className="text-xs font-mono" style={{ color: "rgba(255,255,255,0.5)" }}>
-                Editorial Automotive Landing
-              </p>
-            </div>
+            <div />
             <div className="flex items-center gap-2 shrink-0">
               <TransitionLink
                 href="/koenigsegg-cc850"
@@ -123,6 +116,14 @@ export default function KoenigseggPanel() {
 
       {/* 3. Demos — completas, sin recorte */}
       <div className="flex flex-col gap-px" style={{ borderBottom: `1px solid ${accent}40` }}>
+        <Image
+          src="/koenigsegg/koenigsegg-banner-capturas.jpg"
+          alt="KOENIGSEGG CC850 banner with the hero and specs sections"
+          width={3840}
+          height={2160}
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="w-full h-auto"
+        />
         <Image
           src="/koenigsegg/Demo.jpg"
           alt="Koenigsegg demo"
