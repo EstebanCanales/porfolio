@@ -6,7 +6,7 @@ export interface Project {
   cover: string; // imagen para la card thumbnail en /work
   preview?: string; // video corto y liviano que se reproduce al pasar el mouse
   accent: string;
-  ascii: "rain" | "speed" | "stars"; // dibujo ASCII del fondo cuando el proyecto está abierto
+  ascii: "rain" | "speed" | "stars" | "field" | "graph"; // dibujo ASCII del fondo cuando el proyecto está abierto
   asciiColor: string; // color de esos caracteres (más oscuro que el accent para que se lea sobre el fondo claro)
 }
 
@@ -42,5 +42,25 @@ export const projects: Project[] = [
     accent: "#D8B46A",
     ascii: "stars",
     asciiColor: "#a8812f",
+  },
+  {
+    id: 4,
+    slug: "agrotico-smart",
+    name: "AGRÓTICO SMART",
+    link: "https://github.com/EstebanCanales/agrotico-smart-dashboard",
+    cover: "/agrotico/agrotico-banner-titulo.jpg",
+    accent: "#7FA33A",
+    ascii: "field",
+    asciiColor: "#3d6a1e",
+  },
+  {
+    id: 5,
+    slug: "estela",
+    name: "ESTELA",
+    link: "https://github.com/EstebanCanales/Estela",
+    cover: "/estela/estela-banner-titulo.jpg",
+    accent: "#8FA7C4",
+    ascii: "graph",
+    asciiColor: "#4a6382",
   },
 ];

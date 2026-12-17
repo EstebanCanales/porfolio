@@ -9,11 +9,18 @@ import type { Project } from "@/lib/projects";
 import QxenithPanel from "@/components/work/qxenith-panel";
 import KoenigseggPanel from "@/components/work/koenigsegg-panel";
 import KhaDevicePanel from "@/components/work/kha-device-panel";
+import ShowcasePanel from "@/components/work/showcase-panel";
+import { agrotico, estela } from "@/lib/showcase";
+
+const AgroticoPanel = () => <ShowcasePanel p={agrotico} />;
+const EstelaPanel = () => <ShowcasePanel p={estela} />;
 
 const PANELS: Record<number, React.ComponentType> = {
   1: QxenithPanel,
   2: KoenigseggPanel,
   3: KhaDevicePanel,
+  4: AgroticoPanel,
+  5: EstelaPanel,
 };
 
 const AsciiBackground = dynamic(() => import("@/components/ascii-background"), {
