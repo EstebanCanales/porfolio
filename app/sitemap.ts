@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/qxenith` },
     { url: `${baseUrl}/koenigsegg-cc850` },
     { url: `${baseUrl}/kha-device` },
+    { url: `${baseUrl}/agrotico-smart` },
+    { url: `${baseUrl}/estela` },
   ].map((p) => ({
     ...p,
     lastModified: new Date(),

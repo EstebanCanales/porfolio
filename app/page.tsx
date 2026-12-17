@@ -9,13 +9,21 @@ import type { Project } from "@/lib/projects";
 import QxenithPanel from "@/components/work/qxenith-panel";
 import KoenigseggPanel from "@/components/work/koenigsegg-panel";
 import KhaDevicePanel from "@/components/work/kha-device-panel";
+import ShowcasePanel from "@/components/work/showcase-panel";
+import { agrotico, estela } from "@/lib/showcase";
+
+const AgroticoPanel = () => <ShowcasePanel p={agrotico} />;
+const EstelaPanel = () => <ShowcasePanel p={estela} />;
 
 const PANELS: Record<number, React.ComponentType> = {
   1: QxenithPanel,
   2: KoenigseggPanel,
   3: KhaDevicePanel,
+  4: AgroticoPanel,
+  5: EstelaPanel,
 };
 
+const EstelaDots = dynamic(() => import("@/components/estela-dots"), { ssr: false });
 const AsciiBackground = dynamic(() => import("@/components/ascii-background"), {
   ssr: false,
   loading: () => <div className="absolute inset-0 bg-[#faf7ff]" />,
@@ -168,6 +176,7 @@ export default function Home() {
   const [hovered, setHovered] = useState<Project | null>(null);
   const [locked, setLocked] = useState<Project | null>(projects[0]);
   const active = locked ?? hovered;
+  const bgOwn = active?.ascii === "estela" || active?.ascii === "valle"; // fondos que no son ASCII del portafolio
   const rippleTriggerRef = useRef<((positions: { nx: number; ny: number }[]) => void) | null>(null);
   const lastBurstRef = useRef(0);
 
@@ -193,12 +202,43 @@ export default function Home() {
       style={{ backgroundColor: active ? `color-mix(in srgb, ${active.accent} 9%, #faf7ff)` : "#faf7ff" }}
     >
       {/* Background */}
-      <div className="absolute inset-0 z-0">
+      <div
+        className="absolute inset-0 z-0 transition-opacity duration-700"
+        style={{ opacity: bgOwn ? 0 : 1 }}
+      >
         <AsciiBackground
-          color={active ? active.asciiColor : "#6d28d9"}
-          variant={active ? active.ascii : "topo"}
+          color={active && !bgOwn ? active.asciiColor : "#6d28d9"}
+          variant={active && !bgOwn ? (active.ascii as "rain" | "speed" | "stars") : "topo"}
           cell={12}
           rippleTriggerRef={rippleTriggerRef}
+        />
+      </div>
+      {/* Estela: el mismo filtro de puntos de su página, sobre las raíces de su portada */}
+      <div
+        className="absolute inset-0 z-0 transition-opacity duration-700 pointer-events-none"
+        style={{ opacity: active?.ascii === "estela" ? 1 : 0 }}
+      >
+        {active?.ascii === "estela" && (
+          <EstelaDots
+            sources={["/estela/estela-raices.mp4"]}
+            box={[0.62, 0.5, 1.02]}
+            levels={[0.06, 0.55]}
+            cell={7}
+            intensity={0.55}
+            light
+            className="absolute inset-0"
+          />
+        )}
+      </div>
+      {/* Agrótico: el valle en Blender, sin ASCII, que se acerca despacio */}
+      <div
+        className="absolute inset-0 z-0 overflow-hidden transition-opacity duration-700 pointer-events-none"
+        style={{ opacity: active?.ascii === "valle" ? 1 : 0 }}
+        aria-hidden="true"
+      >
+        <div
+          className="absolute inset-0 bg-cover bg-center valle-drift"
+          style={{ backgroundImage: "url(/agrotico/agrotico-fondo.jpg)", opacity: 0.55 }}
         />
       </div>
 
