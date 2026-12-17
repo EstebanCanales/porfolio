@@ -147,10 +147,15 @@ export default function AsciiBackground({ color = "#6d28d9", variant = "topo", c
         const edge = Math.min(1, Math.min(y, H - y) / (H * 0.18) + 0.25); // desvanece arriba y abajo
         for (let i = 0; i < cols; i++) {
           const x = i * cw;
-          let v = field(look.variant, i, j, x, y, t, W, H, cols, rows);
+          // fondo limpio: el dibujo va tenue y con la mitad de las celdas vacías;
+          // cerca del mouse aparece completo
           const dx = x - mouse.x, dy = y - mouse.y;
           const d2 = dx * dx + dy * dy;
-          if (d2 < R * R) v += (1 - Math.sqrt(d2) / R) * 0.55 * mouse.a;
+          const near = d2 < R * R ? (1 - Math.sqrt(d2) / R) * mouse.a : 0;
+          let v = field(look.variant, i, j, x, y, t, W, H, cols, rows);
+          if (near < 0.05 && hash(i, j, 0.77) > 0.5) v = 0;
+          v *= 0.55 + 0.45 * near;
+          v += near * 0.55;
           for (const rp of live) {
             const age = t - rp.t0;
             const dd = Math.abs(Math.hypot(x - rp.x, y - rp.y) - age * 520);
@@ -161,7 +166,7 @@ export default function AsciiBackground({ color = "#6d28d9", variant = "topo", c
           const k = Math.min(ramp.length - 1, Math.max(1, Math.round(v * (ramp.length - 1))));
           let glyph = ramp[k];
           if (look.variant === "rain" && k > 1) glyph = RAIN_SET[Math.floor(hash(i, j, Math.floor(t * 6)) * RAIN_SET.length)];
-          ctx.fillStyle = `rgba(${r},${g},${b},${(Math.min(0.55, 0.07 + v * 0.36) * alpha).toFixed(3)})`;
+          ctx.fillStyle = `rgba(${r},${g},${b},${(Math.min(0.45, 0.04 + v * 0.3) * alpha).toFixed(3)})`;
           ctx.fillText(glyph, x, y);
         }
       }
