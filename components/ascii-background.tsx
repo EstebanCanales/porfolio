@@ -9,10 +9,8 @@ import { useEffect, useRef } from "react";
 //   rain   → lluvia de datos en columnas (Qxenith)
 //   speed  → líneas de velocidad horizontales (Koenigsegg)
 //   stars  → estrellas con órbitas y planetas (KHA-DEVICE)
-//   field  → surcos de cultivo que se mecen con el viento (Agrótico Smart)
-//   graph  → constelación de nodos unidos, con pulsos que viajan (Estela)
 
-export type AsciiVariant = "topo" | "rain" | "speed" | "stars" | "field" | "graph";
+export type AsciiVariant = "topo" | "rain" | "speed" | "stars";
 
 type Ripple = { x: number; y: number; t0: number };
 type Look = { variant: AsciiVariant; rgb: [number, number, number] };
@@ -29,8 +27,6 @@ const GLYPHS: Record<AsciiVariant, string> = {
   rain: " .:01+=*#%",
   speed: " ·-=≡≡≡",
   stars: " ·.:*@",
-  field: " .,:;|",
-  graph: " ·.-o@",
 };
 const RAIN_SET = "01<>/\\{}[]=+*#$";
 const FADE = 0.7; // segundos del fundido entre proyectos
@@ -95,52 +91,6 @@ function field(v: AsciiVariant, i: number, j: number, x: number, y: number, t: n
   return s;
 }
 
-// dibujos que eligen su propio carácter: devuelven [intensidad, carácter]
-function shaped(v: AsciiVariant, i: number, j: number, x: number, y: number, t: number, W: number, H: number): [number, string] | null {
-  if (v === "field") {
-    // filas de plantas en la mitad de abajo; más juntas y claras hacia el frente
-    const top = H * 0.3;
-    if (y < top) return null;
-    const depth = (y - top) / (H - top); // 0 lejos, 1 cerca
-    const gap = depth < 0.35 ? 3 : 2;
-    if (j % gap !== 0) return null;
-    if (hash(i, j, 1.3) < 0.18) return null; // huecos entre plantas
-    const wind = Math.sin(x * 0.009 - t * 1.3 + j * 0.18) + 0.5 * Math.sin(x * 0.021 + t * 0.7);
-    const gust = 0.5 + 0.5 * Math.sin(x * 0.004 - t * 0.9 + y * 0.002);
-    const g = wind > 0.55 ? "/" : wind < -0.55 ? "\\" : hash(i, j, 2.1) > 0.9 ? "ψ" : "|";
-    return [0.22 + depth * 0.5 + gust * 0.25, g];
-  }
-  // graph: nodos en una red irregular unidos por líneas, con pulsos que las recorren
-  const SX = 120, SY = 90;
-  const node = (a: number, b: number): [number, number] | null => {
-    if (hash(a, b, 4.4) < 0.42) return null;
-    return [a * SX + (hash(a, b, 5.5) - 0.5) * SX * 0.7, b * SY + (hash(a, b, 6.6) - 0.5) * SY * 0.7];
-  };
-  const a0 = Math.floor(x / SX), b0 = Math.floor(y / SY);
-  let best: [number, string] | null = null;
-  for (let a = a0 - 1; a <= a0 + 1; a++)
-    for (let b = b0 - 1; b <= b0 + 1; b++) {
-      const p = node(a, b);
-      if (!p) continue;
-      const dn = Math.hypot(x - p[0], y - p[1]);
-      if (dn < 5) return [1, hash(a, b, 7.7) > 0.7 ? "@" : "o"];
-      for (const [da, db] of [[1, 0], [0, 1], [1, 1]] as const) {
-        if (hash(a * 3 + da, b * 3 + db, 8.8) < 0.45) continue;
-        const q = node(a + da, b + db);
-        if (!q) continue;
-        const ex = q[0] - p[0], ey = q[1] - p[1], L2 = ex * ex + ey * ey;
-        const u = Math.max(0, Math.min(1, ((x - p[0]) * ex + (y - p[1]) * ey) / L2));
-        const d = Math.hypot(x - p[0] - u * ex, y - p[1] - u * ey);
-        if (d > 6) continue;
-        const pulse = (t * 0.25 + hash(a, b + db, 9.9)) % 1;
-        const hot = Math.abs(u - pulse) < 0.05;
-        const val = hot ? 0.95 : 0.4;
-        if (!best || val > best[0]) best = [val, hot ? "*" : Math.abs(ey) < Math.abs(ex) * 0.4 ? "-" : Math.abs(ex) < Math.abs(ey) * 0.4 ? "|" : "."];
-      }
-    }
-  return best;
-}
-
 export default function AsciiBackground({ color = "#6d28d9", variant = "topo", cell = 12, rippleTriggerRef }: AsciiBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const lookRef = useRef<{ cur: Look; prev: Look | null; t0: number }>({ cur: { variant, rgb: hexToRgb(color) }, prev: null, t0: 0 });
@@ -197,14 +147,7 @@ export default function AsciiBackground({ color = "#6d28d9", variant = "topo", c
         const edge = Math.min(1, Math.min(y, H - y) / (H * 0.18) + 0.25); // desvanece arriba y abajo
         for (let i = 0; i < cols; i++) {
           const x = i * cw;
-          let shapedGlyph = "";
-          let v = 0;
-          if (look.variant === "field" || look.variant === "graph") {
-            const sg = shaped(look.variant, i, j, x, y, t, W, H);
-            if (sg) { v = sg[0]; shapedGlyph = sg[1]; }
-          } else {
-            v = field(look.variant, i, j, x, y, t, W, H, cols, rows);
-          }
+          let v = field(look.variant, i, j, x, y, t, W, H, cols, rows);
           const dx = x - mouse.x, dy = y - mouse.y;
           const d2 = dx * dx + dy * dy;
           if (d2 < R * R) v += (1 - Math.sqrt(d2) / R) * 0.55 * mouse.a;
@@ -218,7 +161,6 @@ export default function AsciiBackground({ color = "#6d28d9", variant = "topo", c
           const k = Math.min(ramp.length - 1, Math.max(1, Math.round(v * (ramp.length - 1))));
           let glyph = ramp[k];
           if (look.variant === "rain" && k > 1) glyph = RAIN_SET[Math.floor(hash(i, j, Math.floor(t * 6)) * RAIN_SET.length)];
-          if (shapedGlyph) glyph = shapedGlyph;
           ctx.fillStyle = `rgba(${r},${g},${b},${(Math.min(0.55, 0.07 + v * 0.36) * alpha).toFixed(3)})`;
           ctx.fillText(glyph, x, y);
         }

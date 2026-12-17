@@ -285,3 +285,12 @@
 .b2-logo:hover .b2-path {
   stroke-dashoffset: 0;
 }
+
+/* Fondo de Agrótico: el valle se acerca y se mueve muy despacio */
+@keyframes valle-drift {
+  0% { transform: scale(1.04) translate(0, 0); }
+  50% { transform: scale(1.1) translate(-1.5%, -1%); }
+  100% { transform: scale(1.04) translate(0, 0); }
+}
+.valle-drift { animation: valle-drift 40s ease-in-out infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .valle-drift { animation: none; } }

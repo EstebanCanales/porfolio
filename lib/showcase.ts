@@ -34,7 +34,7 @@ export const agrotico: Showcase = {
   heroBg: "#24391a",
   link: "https://github.com/EstebanCanales/agrotico-smart-dashboard",
   linkLabel: "Code",
-  titleBanner: { src: "/agrotico/agrotico-banner-titulo.jpg", alt: "Agrótico Smart title in ASCII over a Costa Rican valley rendered in Blender", width: 3840, height: 2160 },
+  titleBanner: { src: "/agrotico/agrotico-banner-titulo.jpg", alt: "Agrótico Smart title over a Costa Rican valley rendered in Blender", width: 3840, height: 2160 },
   gallery: [
     { src: "/agrotico/agrotico-banner-capturas.jpg", alt: "Agrótico Smart banner with the landing and the dashboard", width: 3840, height: 2160 },
     { src: "/agrotico/agrotico-panel.jpg", alt: "Agrótico Smart robots dashboard", width: 960, height: 1037 },
@@ -83,7 +83,7 @@ export const estela: Showcase = {
   heroBg: "#0e0e0f",
   link: "https://github.com/EstebanCanales/Estela",
   linkLabel: "Code",
-  titleBanner: { src: "/estela/estela-banner-titulo.jpg", alt: "Estela title in ASCII next to its memory graph", width: 3840, height: 2160 },
+  titleBanner: { src: "/estela/estela-banner-titulo.jpg", alt: "Estela title next to its roots drawn with its own dot filter", width: 3840, height: 2160 },
   gallery: [
     { src: "/estela/estela-banner-capturas.jpg", alt: "Estela banner with the graph on desktop and on a phone", width: 3840, height: 2160 },
     { src: "/estela/estela-memoria.jpg", alt: "Estela memory view", width: 1440, height: 900 },
