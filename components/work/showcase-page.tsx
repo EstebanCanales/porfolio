@@ -4,6 +4,7 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import type { Showcase } from "@/lib/showcase";
 import { Learned, Stack } from "@/components/work/showcase-panel";
+import { ProjectStory } from "@/components/work/project-story";
 
 // Página de detalle para los proyectos de lib/showcase.ts, con el mismo orden que KHA-DEVICE:
 // banner de capturas, imágenes apiladas, el video (solo aquí), el banner del título y el poster.
@@ -36,6 +37,7 @@ export default function ShowcasePage({ p }: { p: Showcase }) {
 
         <p className="text-sm leading-relaxed max-w-2xl mb-4" style={{ color: "rgba(30,16,48,0.7)" }}>{p.description}</p>
         <p className="text-sm leading-relaxed max-w-2xl mb-8" style={{ color: "rgba(30,16,48,0.7)" }}>{p.descriptionMore}</p>
+        <ProjectStory slug={p.slug} accent={accent} accentText={accentText} className="max-w-3xl mb-10" />
 
         <a
           href={p.link}

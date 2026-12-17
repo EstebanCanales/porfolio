@@ -2,6 +2,7 @@ import Image from "next/image";
 import BannerVideo from "@/components/work/banner-video";
 import TransitionLink from "@/components/transition-link";
 import { ArrowUpRight } from "lucide-react";
+import { ProjectStory } from "@/components/work/project-story";
 
 const accent = "#B8C6E3";
 const accentText = "#3B5C8E";
@@ -52,7 +53,7 @@ export default function KoenigseggPanel() {
     >
       {/* 1. Hero — banner del título del CC850, con info superpuesta */}
       <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/9" }}>
-        <BannerVideo src="/koenigsegg/koenigsegg-banner-video.mp4" poster="/koenigsegg/koenigsegg-banner-titulo.jpg" label="KOENIGSEGG CC850 hero in motion" />
+        <BannerVideo src="/koenigsegg/koenigsegg-banner-video.mp4" poster="/koenigsegg/koenigsegg-banner-desierto.jpg" label="KOENIGSEGG CC850 hero in motion" />
 
         {/* Gradiente para legibilidad del texto */}
         <div
@@ -106,6 +107,7 @@ export default function KoenigseggPanel() {
           storytelling. The latest iteration includes procedural frame loading for smoother performance
           and lower memory pressure during long scroll interactions.
         </p>
+        <ProjectStory slug="koenigsegg-cc850" accent={accent} accentText={accentText} className="mt-5" />
       </div>
 
       {/* 3. Demos — completas, sin recorte */}

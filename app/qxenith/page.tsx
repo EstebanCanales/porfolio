@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
+import { ProjectStory } from "@/components/work/project-story";
 
 const accent = "#06D6A0";
 const accentText = "#047A5E"; // versión oscura para texto sobre blanco
@@ -96,10 +97,10 @@ export default function QxenithPage() {
           Full production website for QXENITH — a digital studio built around the idea that interfaces
           should feel alive. Every interaction was designed from scratch: a 6×6 flip-card hero grid
           that expands on scroll, a morphing circular navigation menu, animated SVG color bars in 7
-          geometric variants, a bilingual Korean/English design system, and a custom Playwright-based
-          screenshot CLI. The site runs on Next.js 16 with React 19, GSAP for all orchestrated motion,
-          and Tailwind CSS v4.
+          geometric variants. The site runs on Next.js 16 with React 19,
+          GSAP for all orchestrated motion, and Tailwind CSS v4.
         </p>
+        <ProjectStory slug="qxenith" accent={accent} accentText={accentText} className="max-w-3xl mb-10" />
 
         {/* View Project button — bigger, below description */}
         <a

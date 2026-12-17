@@ -13,6 +13,7 @@ import {
   khaTech as tech,
   khaTechSlug as TECH_SLUG,
 } from "@/lib/kha-device";
+import { ProjectStory } from "@/components/work/project-story";
 
 export const metadata: Metadata = {
   title: "KHA-DEVICE 01",
@@ -61,9 +62,10 @@ export default function KhaDevicePage() {
         <p className="text-sm leading-relaxed max-w-2xl mb-8" style={{ color: "rgba(30,16,48,0.7)" }}>
           {khaDescriptionMore}
         </p>
+        <ProjectStory slug="kha-device" accent={accent} accentText={accentText} className="max-w-3xl mb-10" />
 
         <a
-          href="https://kha-device.up.railway.app"
+          href="https://kha-device.vercel.app"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 text-sm font-mono px-5 py-2.5 rounded transition-opacity hover:opacity-70 group mb-14 w-fit"

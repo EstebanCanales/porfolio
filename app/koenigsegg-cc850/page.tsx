@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
+import { ProjectStory } from "@/components/work/project-story";
 
 const accent = "#B8C6E3";
 const accentText = "#3B5C8E"; // versión oscura para texto sobre blanco
@@ -91,6 +92,7 @@ export default function KoenigseggPage() {
           storytelling. The latest iteration includes procedural frame loading for smoother performance
           and lower memory pressure during long scroll interactions.
         </p>
+        <ProjectStory slug="koenigsegg-cc850" accent={accent} accentText={accentText} className="max-w-3xl mb-10" />
 
         {/* View Project button — bigger, below description */}
         <a
@@ -113,7 +115,7 @@ export default function KoenigseggPage() {
 
           {/* Banners del Taller: título y capturas */}
           {[
-            { src: "/koenigsegg/koenigsegg-banner-titulo.jpg", alt: "KOENIGSEGG CC850 title over the car in a white studio" },
+            { src: "/koenigsegg/koenigsegg-banner-desierto.jpg", alt: "KOENIGSEGG CC850 title over the car on a desert road at sunset" },
             { src: "/koenigsegg/koenigsegg-banner-capturas.jpg", alt: "KOENIGSEGG CC850 banner with the hero and specs sections" },
           ].map((b, i) => (
             <div key={b.src} className="overflow-hidden rounded-lg border border-black/10">
