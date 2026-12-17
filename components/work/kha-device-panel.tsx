@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BannerVideo from "@/components/work/banner-video";
 import TransitionLink from "@/components/transition-link";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -25,14 +26,7 @@ export default function KhaDevicePanel() {
     >
       {/* 1. Hero — banner de KHA-DEVICE sobre la Luna, con info superpuesta */}
       <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/9", background: "#070b17" }}>
-        <Image
-          src="/kha-device/kha-device-banner-titulo.jpg"
-          alt="KHA-DEVICE 01 title in ASCII over the Moon and Saturn V"
-          fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover"
-          priority
-        />
+        <BannerVideo src="/kha-device/kha-device-banner-video.mp4" poster="/kha-device/kha-device-banner-titulo.jpg" label="KHA-DEVICE 01 worn on the chest" />
 
         <div
           className="absolute inset-0"

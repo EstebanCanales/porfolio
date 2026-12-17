@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BannerVideo from "@/components/work/banner-video";
 import TransitionLink from "@/components/transition-link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -65,14 +66,7 @@ export default function QxenithPanel() {
         className="relative w-full overflow-hidden"
         style={{ aspectRatio: "16/9" }}
       >
-        <Image
-          src="/qxenith/qxenith-banner-titulo.jpg"
-          alt="QXENITH title over the grid and color ribbons of the site"
-          fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover"
-          priority
-        />
+        <BannerVideo src="/qxenith/qxenith-banner-video.mp4" poster="/qxenith/qxenith-banner-titulo.jpg" label="QXENITH site in motion" />
 
         {/* Gradiente para legibilidad */}
         <div

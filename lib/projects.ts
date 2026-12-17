@@ -4,7 +4,6 @@ export interface Project {
   name: string;
   link: string;
   cover: string; // imagen para la card thumbnail en /work
-  preview?: string; // video corto y liviano que se reproduce al pasar el mouse
   accent: string;
   asciiColor: string; // color del borde de la card activa (más oscuro que el accent)
 }
@@ -16,7 +15,6 @@ export const projects: Project[] = [
     name: "QXENITH",
     link: "https://qxenith.vercel.app",
     cover: "/qxenith/qxenith-banner-titulo.jpg",
-    preview: "/qxenith/qxenith-preview.mp4",
     accent: "#06D6A0",
     asciiColor: "#059669",
   },
@@ -26,7 +24,6 @@ export const projects: Project[] = [
     name: "KOENIGSEGG CC850",
     link: "https://koenigsegg-cc-850.vercel.app",
     cover: "/koenigsegg/koenigsegg-banner-titulo.jpg",
-    preview: "/koenigsegg/koenigsegg-preview.mp4",
     accent: "#B8C6E3",
     asciiColor: "#46598a",
   },

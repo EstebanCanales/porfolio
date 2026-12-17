@@ -12,7 +12,8 @@ export interface Showcase {
   heroBg: string; // color detrás del banner mientras carga
   link: string;
   linkLabel: string;
-  titleBanner: ShowcaseImage; // banner del inicio y de la cartita
+  titleBanner: ShowcaseImage; // banner fijo de la card chica, y poster del banner grande
+  bannerVideo: string; // video en loop del banner grande del panel
   gallery: ShowcaseImage[]; // imágenes del panel, una debajo de otra
   video: ShowcaseImage; // solo dentro de la página del proyecto
   description: string;
@@ -34,6 +35,7 @@ export const agrotico: Showcase = {
   heroBg: "#24391a",
   link: "https://github.com/EstebanCanales/agrotico-smart-dashboard",
   linkLabel: "Code",
+  bannerVideo: "/agrotico/agrotico-banner-video.mp4",
   titleBanner: { src: "/agrotico/agrotico-banner-titulo.jpg", alt: "Agrótico Smart title over a Costa Rican valley rendered in Blender", width: 3840, height: 2160 },
   gallery: [
     { src: "/agrotico/agrotico-banner-capturas.jpg", alt: "Agrótico Smart banner with the landing and the dashboard", width: 3840, height: 2160 },
@@ -81,8 +83,9 @@ export const estela: Showcase = {
   accent: "#8FA7C4",
   accentText: "#4A6382",
   heroBg: "#0e0e0f",
-  link: "https://github.com/EstebanCanales/Estela",
-  linkLabel: "Code",
+  link: "https://estela-eight-orpin.vercel.app",
+  linkLabel: "Live",
+  bannerVideo: "/estela/estela-banner-video.mp4",
   titleBanner: { src: "/estela/estela-banner-titulo.jpg", alt: "Estela title next to its roots drawn with its own dot filter", width: 3840, height: 2160 },
   gallery: [
     { src: "/estela/estela-banner-capturas.jpg", alt: "Estela banner with the graph on desktop and on a phone", width: 3840, height: 2160 },

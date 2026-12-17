@@ -60,18 +60,6 @@ function ProjectThumb({
   onMouseLeave: () => void;
   onClick: () => void;
 }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const start = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.currentTime = 0;
-    v.play().then(() => setPlaying(true)).catch(() => {});
-  };
-  const stop = () => {
-    videoRef.current?.pause();
-    setPlaying(false);
-  };
   return (
     <button
       className="group text-left rounded-lg overflow-hidden w-full shrink-0 transition-colors duration-300"
@@ -80,16 +68,8 @@ function ProjectThumb({
         background: isActive ? "rgba(245,240,255,0.95)" : "rgba(250,247,255,0.9)",
         backdropFilter: "blur(10px)",
       }}
-      onMouseEnter={() => {
-        onMouseEnter();
-        start();
-      }}
-      onMouseLeave={() => {
-        onMouseLeave();
-        stop();
-      }}
-      onFocus={start}
-      onBlur={stop}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
       onClick={onClick}
     >
       <div className="flex items-center gap-1.5 min-w-0 px-2.5 py-2 text-[11px] font-mono font-semibold tracking-wide" style={{ color: "#1e1030" }}>
@@ -98,19 +78,6 @@ function ProjectThumb({
       </div>
       <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/9" }}>
         <Image src={project.cover} alt={project.name} fill sizes="220px" className="object-cover" />
-        {project.preview && (
-          <video
-            ref={videoRef}
-            src={project.preview}
-            muted
-            loop
-            playsInline
-            preload="none"
-            aria-hidden
-            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
-            style={{ opacity: playing ? 1 : 0 }}
-          />
-        )}
       </div>
     </button>
   );
