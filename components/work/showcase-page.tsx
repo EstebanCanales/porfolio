@@ -49,15 +49,18 @@ export default function ShowcasePage({ p }: { p: Showcase }) {
         </a>
 
         <div className="mb-14 space-y-4">
-          <div className="-mx-6 md:-mx-10 lg:-mx-30 overflow-hidden">
+          <div className="-mx-6 overflow-hidden">
             <Image src={capturas.src} alt={capturas.alt} width={capturas.width} height={capturas.height} sizes="100vw" className="w-full h-auto" priority />
           </div>
 
-          {middle.map((g) => (
-            <div key={g.src} className="overflow-hidden rounded-lg border border-black/10">
-              <Image src={g.src} alt={g.alt} width={g.width} height={g.height} sizes="(max-width: 1024px) 100vw, 1024px" className="w-full h-auto" />
-            </div>
-          ))}
+          {/* capturas lado a lado y nunca más anchas que su tamaño real, para que no se vean borrosas */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+            {middle.map((g) => (
+              <div key={g.src} className="overflow-hidden rounded-lg border border-black/10 mx-auto w-full" style={{ maxWidth: g.width }}>
+                <Image src={g.src} alt={g.alt} width={g.width} height={g.height} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-auto" />
+              </div>
+            ))}
+          </div>
 
           <div className="relative overflow-hidden rounded-lg border border-black/10" style={{ aspectRatio: `${p.video.width}/${p.video.height}`, background: p.heroBg }}>
             <video autoPlay muted loop playsInline poster={p.video.src} aria-label={p.video.alt} className="absolute inset-0 w-full h-full object-cover">

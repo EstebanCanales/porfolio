@@ -37,8 +37,8 @@ export const agrotico: Showcase = {
   titleBanner: { src: "/agrotico/agrotico-banner-titulo.jpg", alt: "Agrótico Smart title over a Costa Rican valley rendered in Blender", width: 3840, height: 2160 },
   gallery: [
     { src: "/agrotico/agrotico-banner-capturas.jpg", alt: "Agrótico Smart banner with the landing and the dashboard", width: 3840, height: 2160 },
-    { src: "/agrotico/agrotico-panel.jpg", alt: "Agrótico Smart robots dashboard", width: 960, height: 1037 },
-    { src: "/agrotico/agrotico-montana.jpg", alt: "Agrótico Smart landing: made for the mountain", width: 900, height: 516 },
+    { src: "/agrotico/agrotico-app.jpg", alt: "Agrótico Smart dashboard: field status, readings and alerts", width: 1389, height: 868 },
+    { src: "/agrotico/agrotico-montana.jpg", alt: "Agrótico Smart landing: the valley hero", width: 1389, height: 868 },
     { src: "/agrotico/agrotico-poster.jpg", alt: "Agrótico Smart poster", width: 3352, height: 5079 },
   ],
   video: { src: "/agrotico/agrotico-video-poster.jpg", video: "/agrotico/agrotico-video.mp4", alt: "Agrótico Smart landing: valley intro and scroll", width: 1280, height: 720 },
