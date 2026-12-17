@@ -26,7 +26,7 @@ export default function KhaDevicePanel() {
     >
       {/* 1. Hero — banner de KHA-DEVICE sobre la Luna, con info superpuesta */}
       <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/9", background: "#070b17" }}>
-        <BannerVideo src="/kha-device/kha-device-banner-video.mp4" poster="/kha-device/kha-device-banner-titulo.jpg" label="KHA-DEVICE 01 worn on the chest" />
+        <BannerVideo src="/kha-device/kha-device-banner-video.mp4" poster="/kha-device/kha-device-banner-titulo.jpg" label="KHA-DEVICE 01 with the Saturn V circling the Moon" />
 
         <div
           className="absolute inset-0"

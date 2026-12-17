@@ -41,7 +41,7 @@ export const projects: Project[] = [
     slug: "agrotico-smart",
     name: "AGRÓTICO SMART",
     link: "https://github.com/EstebanCanales/agrotico-smart-dashboard",
-    cover: "/agrotico/agrotico-banner-titulo.jpg",
+    cover: "/agrotico/agrotico-card.jpg",
     accent: "#7FA33A",
     asciiColor: "#3d6a1e",
   },

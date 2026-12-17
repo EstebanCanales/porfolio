@@ -14,7 +14,7 @@ export default function ShowcasePanel({ p }: { p: Showcase }) {
       style={{ width: "100%", border: `1px solid ${accent}60`, background: "rgba(250,247,255,0.95)", backdropFilter: "blur(10px)" }}
     >
       <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/9", background: p.heroBg }}>
-        <BannerVideo src={p.bannerVideo} poster={p.titleBanner.src} label={p.titleBanner.alt} />
+        <BannerVideo src={p.bannerVideo} poster={p.bannerPoster ?? p.titleBanner.src} label={p.titleBanner.alt} />
         <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent 55%, rgba(0,0,0,0.55) 100%)" }} />
         <span
           className="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 rounded"
