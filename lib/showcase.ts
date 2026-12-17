@@ -14,6 +14,7 @@ export interface Showcase {
   linkLabel: string;
   titleBanner: ShowcaseImage; // banner fijo de la card chica, y poster del banner grande
   bannerVideo: string; // video en loop del banner grande del panel
+  bannerPoster?: string; // primer cuadro del video, si no es el banner fijo
   gallery: ShowcaseImage[]; // imágenes del panel, una debajo de otra
   video: ShowcaseImage; // solo dentro de la página del proyecto
   description: string;
@@ -36,6 +37,7 @@ export const agrotico: Showcase = {
   link: "https://github.com/EstebanCanales/agrotico-smart-dashboard",
   linkLabel: "Code",
   bannerVideo: "/agrotico/agrotico-banner-video.mp4",
+  bannerPoster: "/agrotico/agrotico-banner-poster.jpg",
   titleBanner: { src: "/agrotico/agrotico-banner-titulo.jpg", alt: "Agrótico Smart title over a Costa Rican valley rendered in Blender", width: 3840, height: 2160 },
   gallery: [
     { src: "/agrotico/agrotico-banner-capturas.jpg", alt: "Agrótico Smart banner with the landing and the dashboard", width: 3840, height: 2160 },
