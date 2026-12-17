@@ -3,6 +3,7 @@ import BannerVideo from "@/components/work/banner-video";
 import TransitionLink from "@/components/transition-link";
 import { ArrowUpRight } from "lucide-react";
 import type { Showcase } from "@/lib/showcase";
+import { ProjectStory } from "@/components/work/project-story";
 
 // Panel del inicio para los proyectos de lib/showcase.ts: banner del título arriba,
 // descripción, imágenes una debajo de otra y lo que se construyó. El banner grande es un video en loop.
@@ -51,6 +52,7 @@ export default function ShowcasePanel({ p }: { p: Showcase }) {
       <div className="px-6 py-5" style={{ borderBottom: `1px solid ${accent}40` }}>
         <p className="text-sm leading-relaxed" style={{ color: "rgba(30,16,48,0.7)" }}>{p.description}</p>
         <p className="text-sm leading-relaxed mt-3" style={{ color: "rgba(30,16,48,0.7)" }}>{p.descriptionMore}</p>
+        <ProjectStory slug={p.slug} accent={accent} accentText={accentText} className="mt-5" />
       </div>
 
       <div className="flex flex-col gap-px" style={{ borderBottom: `1px solid ${accent}40` }}>

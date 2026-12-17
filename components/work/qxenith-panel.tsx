@@ -2,6 +2,7 @@ import Image from "next/image";
 import BannerVideo from "@/components/work/banner-video";
 import TransitionLink from "@/components/transition-link";
 import { ArrowUpRight } from "lucide-react";
+import { ProjectStory } from "@/components/work/project-story";
 
 const accent = "#06D6A0";
 const accentText = "#047A5E";
@@ -123,9 +124,9 @@ export default function QxenithPanel() {
           the idea that interfaces should feel alive. Every interaction was
           designed from scratch: a 6×6 flip-card hero grid that expands on
           scroll, a morphing circular navigation menu, animated SVG color bars
-          in 7 geometric variants, a bilingual Korean/English design system, and
-          a custom Playwright-based screenshot CLI.
+          in 7 geometric variants.
         </p>
+        <ProjectStory slug="qxenith" accent={accent} accentText={accentText} className="mt-5" />
       </div>
 
       {/* 3. Demos — completas, sin recorte */}

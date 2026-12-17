@@ -11,7 +11,7 @@ export const khaTechSlug: Record<string, string> = {
   TypeScript: "typescript",
   "Django 5.2": "django",
   PostgreSQL: "postgresql",
-  Railway: "railway",
+  Vercel: "vercel",
 };
 
 export const khaTech = [
@@ -22,7 +22,7 @@ export const khaTech = [
   "IntersectionObserver",
   "Django 5.2",
   "PostgreSQL",
-  "Railway",
+  "Vercel",
 ];
 
 export const khaFeatures = [

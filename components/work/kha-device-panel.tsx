@@ -12,6 +12,7 @@ import {
   khaTech as tech,
   khaTechSlug as TECH_SLUG,
 } from "@/lib/kha-device";
+import { ProjectStory } from "@/components/work/project-story";
 
 export default function KhaDevicePanel() {
   return (
@@ -54,7 +55,7 @@ export default function KhaDevicePanel() {
                 Detail
               </TransitionLink>
               <a
-                href="https://kha-device.up.railway.app"
+                href="https://kha-device.vercel.app"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-[11px] font-mono px-2.5 py-1 rounded transition-opacity hover:opacity-70 group"
@@ -76,6 +77,7 @@ export default function KhaDevicePanel() {
         <p className="text-sm leading-relaxed mt-3" style={{ color: "rgba(30,16,48,0.7)" }}>
           {khaDescriptionMore}
         </p>
+        <ProjectStory slug="kha-device" accent={accent} accentText={accentText} className="mt-5" />
       </div>
 
       {/* 3. Banners — uno debajo de otro, mismo ancho */}
