@@ -1,10 +1,11 @@
 import Image from "next/image";
+import BannerVideo from "@/components/work/banner-video";
 import TransitionLink from "@/components/transition-link";
 import { ArrowUpRight } from "lucide-react";
 import type { Showcase } from "@/lib/showcase";
 
 // Panel del inicio para los proyectos de lib/showcase.ts: banner del título arriba,
-// descripción, imágenes una debajo de otra y lo que se construyó. El video va solo en su página.
+// descripción, imágenes una debajo de otra y lo que se construyó. El banner grande es un video en loop.
 export default function ShowcasePanel({ p }: { p: Showcase }) {
   const { accent, accentText } = p;
   return (
@@ -13,7 +14,7 @@ export default function ShowcasePanel({ p }: { p: Showcase }) {
       style={{ width: "100%", border: `1px solid ${accent}60`, background: "rgba(250,247,255,0.95)", backdropFilter: "blur(10px)" }}
     >
       <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/9", background: p.heroBg }}>
-        <Image src={p.titleBanner.src} alt={p.titleBanner.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" priority />
+        <BannerVideo src={p.bannerVideo} poster={p.titleBanner.src} label={p.titleBanner.alt} />
         <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent 55%, rgba(0,0,0,0.55) 100%)" }} />
         <span
           className="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 rounded"

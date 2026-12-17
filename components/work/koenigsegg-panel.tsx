@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BannerVideo from "@/components/work/banner-video";
 import TransitionLink from "@/components/transition-link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -51,14 +52,7 @@ export default function KoenigseggPanel() {
     >
       {/* 1. Hero — banner del título del CC850, con info superpuesta */}
       <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/9" }}>
-        <Image
-          src="/koenigsegg/koenigsegg-banner-titulo.jpg"
-          alt="KOENIGSEGG CC850 title over the car in a white studio"
-          fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover"
-          priority
-        />
+        <BannerVideo src="/koenigsegg/koenigsegg-banner-video.mp4" poster="/koenigsegg/koenigsegg-banner-titulo.jpg" label="KOENIGSEGG CC850 hero in motion" />
 
         {/* Gradiente para legibilidad del texto */}
         <div
